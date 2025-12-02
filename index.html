@@ -1,0 +1,800 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+  <meta charset="UTF-8" />\
+  <title>Barangay Online Services & AI Chatbot</title>\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\
+  <style>\
+    :root \{\
+      --primary: #1b6dc1;\
+      --primary-light: #e6f0fb;\
+      --accent: #f4b400;\
+      --bg: #f5f7fb;\
+      --text: #222;\
+      --muted: #555;\
+      --radius: 12px;\
+      --shadow: 0 8px 20px rgba(0,0,0,0.06);\
+    \}\
+\
+    * \{\
+      box-sizing: border-box;\
+      margin: 0;\
+      padding: 0;\
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",\
+        sans-serif;\
+    \}\
+\
+    body \{\
+      background: var(--bg);\
+      color: var(--text);\
+      line-height: 1.5;\
+    \}\
+\
+    a \{\
+      text-decoration: none;\
+      color: inherit;\
+    \}\
+\
+    /* NAVBAR */\
+    .navbar \{\
+      position: sticky;\
+      top: 0;\
+      z-index: 20;\
+      background: #fff;\
+      display: flex;\
+      align-items: center;\
+      justify-content: space-between;\
+      padding: 0.75rem 1.5rem;\
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);\
+    \}\
+\
+    .logo \{\
+      display: flex;\
+      align-items: center;\
+      gap: 0.4rem;\
+      font-weight: 700;\
+      font-size: 1.1rem;\
+      color: var(--primary);\
+    \}\
+\
+    .logo span \{\
+      font-size: 1.25rem;\
+    \}\
+\
+    nav \{\
+      display: flex;\
+      gap: 1rem;\
+      font-size: 0.95rem;\
+    \}\
+\
+    nav a \{\
+      padding: 0.3rem 0.5rem;\
+      border-radius: 999px;\
+    \}\
+\
+    nav a:hover \{\
+      background: var(--primary-light);\
+    \}\
+\
+    .btn-primary \{\
+      background: var(--primary);\
+      color: #fff;\
+      border: none;\
+      padding: 0.5rem 1rem;\
+      border-radius: 999px;\
+      font-size: 0.9rem;\
+      cursor: pointer;\
+      box-shadow: 0 4px 10px rgba(27,109,193,0.3);\
+    \}\
+\
+    .btn-primary:hover \{\
+      filter: brightness(1.05);\
+    \}\
+\
+    .btn-secondary,\
+    .btn-outline \{\
+      background: #fff;\
+      color: var(--primary);\
+      border: 1px solid var(--primary);\
+      padding: 0.5rem 1rem;\
+      border-radius: 999px;\
+      font-size: 0.9rem;\
+      cursor: pointer;\
+    \}\
+\
+    .btn-secondary:hover,\
+    .btn-outline:hover \{\
+      background: var(--primary-light);\
+    \}\
+\
+    /* MOBILE MENU */\
+    .burger \{\
+      display: none;\
+      width: 32px;\
+      height: 32px;\
+      border-radius: 999px;\
+      border: 1px solid #ddd;\
+      align-items: center;\
+      justify-content: center;\
+      cursor: pointer;\
+    \}\
+\
+    .burger span \{\
+      display: block;\
+      width: 18px;\
+      height: 2px;\
+      background: #333;\
+      position: relative;\
+    \}\
+\
+    .burger span::before,\
+    .burger span::after \{\
+      content: "";\
+      position: absolute;\
+      width: 18px;\
+      height: 2px;\
+      background: #333;\
+      left: 0;\
+    \}\
+\
+    .burger span::before \{\
+      top: -5px;\
+    \}\
+\
+    .burger span::after \{\
+      top: 5px;\
+    \}\
+\
+    .nav-links-mobile \{\
+      display: none;\
+      flex-direction: column;\
+      gap: 0.75rem;\
+      padding: 0.75rem 1.5rem 1rem;\
+      background: #fff;\
+      box-shadow: 0 6px 10px rgba(0,0,0,0.05);\
+    \}\
+\
+    .nav-links-mobile a \{\
+      font-size: 0.95rem;\
+    \}\
+\
+    .nav-links-mobile.open \{\
+      display: flex;\
+    \}\
+\
+    /* MAIN LAYOUT */\
+    main \{\
+      max-width: 1120px;\
+      margin: 0 auto;\
+      padding: 1.5rem 1rem 5rem;\
+    \}\
+\
+    .hero \{\
+      display: grid;\
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);\
+      gap: 2rem;\
+      align-items: center;\
+      margin: 1.5rem 0 2rem;\
+    \}\
+\
+    .hero-text h1 \{\
+      font-size: 2.2rem;\
+      margin-bottom: 0.75rem;\
+    \}\
+\
+    .hero-text p \{\
+      color: var(--muted);\
+      margin-bottom: 1rem;\
+    \}\
+\
+    .hero-actions \{\
+      display: flex;\
+      gap: 0.75rem;\
+      flex-wrap: wrap;\
+    \}\
+\
+    .tagline \{\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 0.35rem;\
+      background: var(--primary-light);\
+      color: var(--primary);\
+      padding: 0.25rem 0.75rem;\
+      border-radius: 999px;\
+      font-size: 0.8rem;\
+      margin-bottom: 0.35rem;\
+    \}\
+\
+    .hero-illustration \{\
+      background: linear-gradient(135deg, #ffffff, #e6f0fb);\
+      border-radius: 20px;\
+      padding: 1.5rem;\
+      box-shadow: var(--shadow);\
+      display: flex;\
+      flex-direction: column;\
+      justify-content: space-between;\
+      min-height: 240px;\
+    \}\
+\
+    .hero-illustration h2 \{\
+      font-size: 1.1rem;\
+      margin-bottom: 0.5rem;\
+    \}\
+\
+    .hero-illustration ul \{\
+      list-style: none;\
+      font-size: 0.9rem;\
+      color: var(--muted);\
+    \}\
+\
+    .hero-illustration li::before \{\
+      content: "\'95 ";\
+      color: var(--primary);\
+      font-weight: bold;\
+    \}\
+\
+    .hero-badge \{\
+      margin-top: 1rem;\
+      font-size: 0.8rem;\
+      color: var(--muted);\
+    \}\
+\
+    .section \{\
+      margin-top: 2.5rem;\
+    \}\
+\
+    .section h2 \{\
+      font-size: 1.5rem;\
+      margin-bottom: 0.75rem;\
+    \}\
+\
+    .section p.section-subtitle \{\
+      font-size: 0.9rem;\
+      color: var(--muted);\
+      margin-bottom: 1rem;\
+    \}\
+\
+    .card-grid \{\
+      display: grid;\
+      grid-template-columns: repeat(3, minmax(0, 1fr));\
+      gap: 1rem;\
+    \}\
+\
+    .card \{\
+      background: #fff;\
+      border-radius: var(--radius);\
+      padding: 1rem;\
+      box-shadow: var(--shadow);\
+      display: flex;\
+      flex-direction: column;\
+      gap: 0.4rem;\
+      font-size: 0.9rem;\
+    \}\
+\
+    .card h3 \{\
+      font-size: 1rem;\
+    \}\
+\
+    .card span.icon \{\
+      font-size: 1.4rem;\
+    \}\
+\
+    .card small \{\
+      color: var(--muted);\
+    \}\
+\
+    .card-footer \{\
+      margin-top: 0.5rem;\
+    \}\
+\
+    /* ANNOUNCEMENTS */\
+    .announcements-list \{\
+      display: grid;\
+      grid-template-columns: repeat(2, minmax(0, 1fr));\
+      gap: 1rem;\
+      font-size: 0.9rem;\
+    \}\
+\
+    .announcement \{\
+      background: #fff;\
+      border-radius: var(--radius);\
+      padding: 0.9rem;\
+      box-shadow: var(--shadow);\
+    \}\
+\
+    .announcement h3 \{\
+      font-size: 0.98rem;\
+      margin-bottom: 0.2rem;\
+    \}\
+\
+    .announcement .meta \{\
+      font-size: 0.8rem;\
+      color: var(--muted);\
+      margin-bottom: 0.3rem;\
+    \}\
+\
+    /* CONTACT */\
+    .contact-grid \{\
+      display: grid;\
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);\
+      gap: 1.5rem;\
+      align-items: flex-start;\
+    \}\
+\
+    .contact-card \{\
+      background: #fff;\
+      border-radius: var(--radius);\
+      padding: 1rem;\
+      box-shadow: var(--shadow);\
+      font-size: 0.9rem;\
+    \}\
+\
+    .contact-card h3 \{\
+      margin-bottom: 0.5rem;\
+      font-size: 1rem;\
+    \}\
+\
+    .contact-card p \{\
+      margin-bottom: 0.3rem;\
+      color: var(--muted);\
+    \}\
+\
+    .contact-card strong \{\
+      color: var(--text);\
+    \}\
+\
+    .form-group \{\
+      margin-bottom: 0.6rem;\
+      font-size: 0.9rem;\
+    \}\
+\
+    label \{\
+      display: block;\
+      margin-bottom: 0.2rem;\
+    \}\
+\
+    input[type="text"],\
+    input[type="email"],\
+    select,\
+    textarea \{\
+      width: 100%;\
+      padding: 0.45rem 0.55rem;\
+      border: 1px solid #d0d7e2;\
+      border-radius: 6px;\
+      font-size: 0.9rem;\
+    \}\
+\
+    textarea \{\
+      resize: vertical;\
+      min-height: 80px;\
+    \}\
+\
+    /* CHATBOT */\
+    .chatbot-button \{\
+      position: fixed;\
+      bottom: 20px;\
+      right: 20px;\
+      width: 54px;\
+      height: 54px;\
+      border-radius: 999px;\
+      background: var(--primary);\
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      color: #fff;\
+      font-size: 1.5rem;\
+      cursor: pointer;\
+      z-index: 40;\
+    \}\
+\
+    .chatbot-window \{\
+      position: fixed;\
+      bottom: 84px;\
+      right: 20px;\
+      width: 320px;\
+      max-height: 420px;\
+      background: #fff;\
+      border-radius: 16px;\
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);\
+      display: flex;\
+      flex-direction: column;\
+      overflow: hidden;\
+      z-index: 39;\
+    \}\
+\
+    .chatbot-window.hidden \{\
+      display: none;\
+    \}\
+\
+    .chatbot-window header \{\
+      background: var(--primary);\
+      color: #fff;\
+      padding: 0.75rem 0.9rem;\
+      font-size: 0.95rem;\
+      display: flex;\
+      justify-content: space-between;\
+      align-items: center;\
+    \}\
+\
+    .chatbot-window header small \{\
+      font-size: 0.75rem;\
+      color: #dfe9ff;\
+    \}\
+\
+    .chat-messages \{\
+      padding: 0.75rem;\
+      flex: 1;\
+      overflow-y: auto;\
+      background: #f7f9ff;\
+      font-size: 0.85rem;\
+    \}\
+\
+    .msg \{\
+      margin-bottom: 0.5rem;\
+      max-width: 85%;\
+      padding: 0.45rem 0.6rem;\
+      border-radius: 10px;\
+    \}\
+\
+    .msg.bot \{\
+      background: #fff;\
+      border-bottom-left-radius: 2px;\
+    \}\
+\
+    .msg.user \{\
+      background: var(--primary);\
+      color: #fff;\
+      margin-left: auto;\
+      border-bottom-right-radius: 2px;\
+    \}\
+\
+    .chat-input \{\
+      display: flex;\
+      padding: 0.5rem;\
+      border-top: 1px solid #e0e4f0;\
+      gap: 0.4rem;\
+    \}\
+\
+    .chat-input input \{\
+      flex: 1;\
+      border-radius: 20px;\
+      border: 1px solid #d0d7e2;\
+      padding: 0.35rem 0.6rem;\
+      font-size: 0.85rem;\
+    \}\
+\
+    .chat-input button \{\
+      border-radius: 20px;\
+      border: none;\
+      padding: 0.35rem 0.75rem;\
+      font-size: 0.85rem;\
+      background: var(--primary);\
+      color: #fff;\
+      cursor: pointer;\
+    \}\
+\
+    /* RESPONSIVE */\
+    @media (max-width: 900px) \{\
+      .hero \{\
+        grid-template-columns: 1fr;\
+      \}\
+      .card-grid \{\
+        grid-template-columns: repeat(2, minmax(0, 1fr));\
+      \}\
+      .announcements-list \{\
+        grid-template-columns: 1fr;\
+      \}\
+      .contact-grid \{\
+        grid-template-columns: 1fr;\
+      \}\
+      .chatbot-window \{\
+        right: 10px;\
+        width: 90%;\
+        max-width: 420px;\
+      \}\
+    \}\
+\
+    @media (max-width: 720px) \{\
+      nav \{\
+        display: none;\
+      \}\
+      .burger \{\
+        display: flex;\
+      \}\
+      .card-grid \{\
+        grid-template-columns: 1fr;\
+      \}\
+    \}\
+  </style>\
+</head>\
+<body>\
+  <header class="navbar">\
+    <div class="logo">\
+      <span>\uc0\u55356 \u57307 \u65039 </span> Barangay San Isidro\
+    </div>\
+    <nav>\
+      <a href="#home">Home</a>\
+      <a href="#services">Online Services</a>\
+      <a href="#announcements">Announcements</a>\
+      <a href="#contact">Contact</a>\
+    </nav>\
+    <button class="btn-primary">Resident Login</button>\
+    <div class="burger" id="burger">\
+      <span></span>\
+    </div>\
+  </header>\
+\
+  <div class="nav-links-mobile" id="mobileNav">\
+    <a href="#home">Home</a>\
+    <a href="#services">Online Services</a>\
+    <a href="#announcements">Announcements</a>\
+    <a href="#contact">Contact</a>\
+  </div>\
+\
+  <main>\
+    <!-- HERO -->\
+    <section class="hero" id="home">\
+      <div class="hero-text">\
+        <div class="tagline">\uc0\u9989  24/7 barangay support online</div>\
+        <h1>Your Barangay, Online and On-Duty</h1>\
+        <p>\
+          Request documents, check announcements, and chat with our AI assistant\
+          without needing to queue at the barangay hall.\
+        </p>\
+        <div class="hero-actions">\
+          <button class="btn-primary" onclick="scrollToSection('services')">\
+            Request a Document\
+          </button>\
+          <button class="btn-secondary" onclick="scrollToSection('contact')">\
+            Report a Concern\
+          </button>\
+        </div>\
+      </div>\
+      <div class="hero-illustration">\
+        <div>\
+          <h2>Online Services at a Glance</h2>\
+          <ul>\
+            <li>Barangay clearance and IDs</li>\
+            <li>Indigency certificates</li>\
+            <li>Online inquiries and complaints</li>\
+          </ul>\
+        </div>\
+        <div class="hero-badge">\
+          \uc0\u55357 \u56492  Try our AI Chatbot at the bottom-right of your screen.\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- ONLINE SERVICES -->\
+    <section id="services" class="section">\
+      <h2>Online Services</h2>\
+      <p class="section-subtitle">\
+        Submit requests anytime and receive status updates from the barangay.\
+      </p>\
+      <div class="card-grid">\
+        <article class="card">\
+          <span class="icon">\uc0\u55357 \u56516 </span>\
+          <h3>Barangay Clearance</h3>\
+          <small>For employment, travel, or other legal requirements.</small>\
+          <div class="card-footer">\
+            <button class="btn-outline">Apply Online</button>\
+          </div>\
+        </article>\
+        <article class="card">\
+          <span class="icon">\uc0\u55358 \u57002 </span>\
+          <h3>Barangay ID</h3>\
+          <small>Register for an official barangay identification card.</small>\
+          <div class="card-footer">\
+            <button class="btn-outline">Apply Online</button>\
+          </div>\
+        </article>\
+        <article class="card">\
+          <span class="icon">\uc0\u55358 \u56605 </span>\
+          <h3>Certificate of Indigency</h3>\
+          <small>Required for social welfare and assistance programs.</small>\
+          <div class="card-footer">\
+            <button class="btn-outline">Apply Online</button>\
+          </div>\
+        </article>\
+      </div>\
+    </section>\
+\
+    <!-- ANNOUNCEMENTS -->\
+    <section id="announcements" class="section">\
+      <h2>Announcements</h2>\
+      <p class="section-subtitle">\
+        Stay updated on meetings, relief operations, and community programs.\
+      </p>\
+      <div class="announcements-list">\
+        <article class="announcement">\
+          <h3>Barangay Assembly \'96 Q1 Schedule</h3>\
+          <div class="meta">January 15, 2025 \'95 3:00 PM</div>\
+          <p>\
+            All residents are invited to our quarterly barangay assembly at the\
+            covered court. Agenda includes disaster preparedness updates and\
+            budget allocation.\
+          </p>\
+        </article>\
+        <article class="announcement">\
+          <h3>Health Mission: Free Checkup & Vaccination</h3>\
+          <div class="meta">January 28, 2025 \'95 8:00 AM\'963:00 PM</div>\
+          <p>\
+            Free basic medical checkup and vaccinations will be available for\
+            residents. Please bring a valid ID or barangay certificate.\
+          </p>\
+        </article>\
+      </div>\
+    </section>\
+\
+    <!-- CONTACT / REPORT CONCERN -->\
+    <section id="contact" class="section">\
+      <h2>Contact & Report a Concern</h2>\
+      <p class="section-subtitle">\
+        Reach out to your barangay or file a concern online.\
+      </p>\
+      <div class="contact-grid">\
+        <div class="contact-card">\
+          <h3>Barangay Hall Contact</h3>\
+          <p><strong>Address:</strong> Purok 1, Barangay San Isidro, City</p>\
+          <p><strong>Landline:</strong> (02) 123-4567</p>\
+          <p><strong>Mobile:</strong> +63 912 345 6789</p>\
+          <p><strong>Email:</strong> sanisidro.barangay@example.com</p>\
+          <p style="margin-top:0.5rem; font-size:0.8rem;">\
+            For emergencies, please contact your local disaster hotline or 911.\
+          </p>\
+        </div>\
+        <div class="contact-card">\
+          <h3>Report a Concern</h3>\
+          <form onsubmit="event.preventDefault(); alert('Concern submitted! (demo only)');">\
+            <div class="form-group">\
+              <label for="category">Category</label>\
+              <select id="category">\
+                <option>Garbage collection</option>\
+                <option>Streetlight / Electrical</option>\
+                <option>Noise complaint</option>\
+                <option>Health & safety</option>\
+                <option>Other</option>\
+              </select>\
+            </div>\
+            <div class="form-group">\
+              <label for="details">Details</label>\
+              <textarea id="details" placeholder="Describe your concern..."></textarea>\
+            </div>\
+            <div class="form-group">\
+              <label for="email">Your email (optional)</label>\
+              <input type="email" id="email" placeholder="you@example.com" />\
+            </div>\
+            <div class="form-group" style="display:flex;align-items:center;gap:0.35rem;">\
+              <input type="checkbox" id="anonymous" />\
+              <label for="anonymous" style="margin:0;">Submit anonymously</label>\
+            </div>\
+            <button class="btn-primary" type="submit">Submit Concern</button>\
+          </form>\
+        </div>\
+      </div>\
+    </section>\
+  </main>\
+\
+  <!-- CHATBOT -->\
+  <div class="chatbot-button" id="chatbotButton" title="Chat with Barangay AI Assistant">\
+    \uc0\u55357 \u56492 \
+  </div>\
+\
+  <div class="chatbot-window hidden" id="chatbotWindow">\
+    <header>\
+      <div>\
+        Barangay AI Assistant<br />\
+        <small>Ask about services, requirements, or schedules.</small>\
+      </div>\
+      <button\
+        style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;"\
+        id="chatClose"\
+      >\
+        \'d7\
+      </button>\
+    </header>\
+    <div class="chat-messages" id="chatMessages">\
+      <div class="msg bot">\
+        Hi po! \uc0\u55357 \u56395  I\'92m your Barangay AI Assistant. You can ask things like\
+        \'93What are the requirements for barangay clearance?\'94 or \'93What time is\
+        the barangay hall open?\'94\
+      </div>\
+    </div>\
+    <div class="chat-input">\
+      <input\
+        type="text"\
+        id="chatInput"\
+        placeholder="Type your question..."\
+      />\
+      <button id="chatSend">Send</button>\
+    </div>\
+  </div>\
+\
+  <script>\
+    // Smooth scroll to section\
+    function scrollToSection(id) \{\
+      const el = document.getElementById(id);\
+      if (el) el.scrollIntoView(\{ behavior: "smooth" \});\
+    \}\
+\
+    // Mobile menu toggle\
+    const burger = document.getElementById("burger");\
+    const mobileNav = document.getElementById("mobileNav");\
+\
+    burger.addEventListener("click", () => \{\
+      mobileNav.classList.toggle("open");\
+    \});\
+\
+    mobileNav.querySelectorAll("a").forEach((link) => \{\
+      link.addEventListener("click", () => \{\
+        mobileNav.classList.remove("open");\
+      \});\
+    \});\
+\
+    // Chatbot logic (front-end demo only)\
+    const chatbotButton = document.getElementById("chatbotButton");\
+    const chatbotWindow = document.getElementById("chatbotWindow");\
+    const chatClose = document.getElementById("chatClose");\
+    const chatInput = document.getElementById("chatInput");\
+    const chatSend = document.getElementById("chatSend");\
+    const chatMessages = document.getElementById("chatMessages");\
+\
+    chatbotButton.addEventListener("click", () => \{\
+      chatbotWindow.classList.toggle("hidden");\
+      chatInput.focus();\
+    \});\
+\
+    chatClose.addEventListener("click", () => \{\
+      chatbotWindow.classList.add("hidden");\
+    \});\
+\
+    function addMessage(text, sender = "bot") \{\
+      const div = document.createElement("div");\
+      div.classList.add("msg", sender);\
+      div.textContent = text;\
+      chatMessages.appendChild(div);\
+      chatMessages.scrollTop = chatMessages.scrollHeight;\
+    \}\
+\
+    function handleUserMessage() \{\
+      const text = chatInput.value.trim();\
+      if (!text) return;\
+      addMessage(text, "user");\
+      chatInput.value = "";\
+\
+      // Simple canned responses for demo\
+      setTimeout(() => \{\
+        let reply =\
+          "Thank you for your question. For now this is just a demo UI, but in a real system I would connect to a chatbot backend.";\
+        if (text.toLowerCase().includes("clearance")) \{\
+          reply =\
+            "Barangay clearance usually requires a valid ID and proof of residence. You may apply online in the 'Online Services' section or visit the barangay hall.";\
+        \} else if (text.toLowerCase().includes("open") || text.toLowerCase().includes("hours")) \{\
+          reply =\
+            "The barangay hall is typically open Monday\'96Friday, 8:00 AM to 5:00 PM. Please check announcements for any changes.";\
+        \} else if (text.toLowerCase().includes("id")) \{\
+          reply =\
+            "To request a Barangay ID, please prepare a valid ID (if available), 1x1 or 2x2 picture, and fill out the online form in the 'Online Services' section.";\
+        \}\
+        addMessage(reply, "bot");\
+      \}, 600);\
+    \}\
+\
+    chatSend.addEventListener("click", handleUserMessage);\
+    chatInput.addEventListener("keydown", (e) => \{\
+      if (e.key === "Enter") \{\
+        handleUserMessage();\
+      \}\
+    \});\
+  </script>\
+</body>\
+</html>\
+}
